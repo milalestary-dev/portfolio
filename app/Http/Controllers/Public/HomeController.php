@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\Achievement;
 use App\Models\Project;
 use App\Models\SiteSetting;
 use Inertia\Inertia;
@@ -30,9 +31,25 @@ class HomeController extends Controller
                 'is_featured' => $project->is_featured,
             ]);
 
+        $achievements = Achievement::query()
+            ->where('is_published', true)
+            ->orderBy('sort_order')
+            ->latest()
+            ->get()
+            ->map(fn (Achievement $achievement) => [
+                'id' => $achievement->id,
+                'title' => $achievement->title,
+                'issuer' => $achievement->issuer,
+                'year' => $achievement->year,
+                'description' => $achievement->description,
+                'certificate_url' => $achievement->certificate_url,
+                'credential_url' => $achievement->credential_url,
+            ]);
+
         return Inertia::render('Public/Home', [
             'settings' => SiteSetting::getMap(),
             'featuredProjects' => $featuredProjects,
+            'achievements' => $achievements,
         ]);
     }
 }

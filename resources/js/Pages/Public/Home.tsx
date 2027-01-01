@@ -2,14 +2,15 @@ import { Head, Link } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import ProjectCard from '@/Components/ProjectCard';
 import HeroScene from '@/Components/Three/HeroScene';
-import type { ProjectCard as ProjectCardType, SiteSettingsMap } from '@/types/portfolio';
+import type { Achievement, ProjectCard as ProjectCardType, SiteSettingsMap } from '@/types/portfolio';
 
 interface HomeProps {
     settings: SiteSettingsMap;
     featuredProjects: ProjectCardType[];
+    achievements: Achievement[];
 }
 
-export default function Home({ settings, featuredProjects }: HomeProps) {
+export default function Home({ settings, featuredProjects, achievements }: HomeProps) {
     return (
         <PublicLayout>
             <Head title={settings.hero_title || 'Home'} />
@@ -80,6 +81,69 @@ export default function Home({ settings, featuredProjects }: HomeProps) {
                     ) : (
                         <div className="rounded-xl border border-[#262626] bg-[#141414] p-12 text-center text-sm text-[#A1A1AA]">
                             No featured projects published yet.
+                        </div>
+                    )}
+                </div>
+            </section>
+
+            <section className="border-t border-[#262626] bg-[#0A0A0A]">
+                <div className="mx-auto max-w-6xl px-6 py-20">
+                    <div className="mb-10">
+                        <h2 className="text-2xl font-semibold tracking-tight text-[#F5F5F5]">
+                            Achievements & Certificates
+                        </h2>
+                        <p className="mt-1 text-sm text-[#A1A1AA]">
+                            Competition awards, recognitions, and certifications.
+                        </p>
+                    </div>
+
+                    {achievements.length > 0 ? (
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            {achievements.map((item) => (
+                                <div
+                                    key={item.id}
+                                    className="overflow-hidden rounded-xl border border-[#262626] bg-[#141414]/90 backdrop-blur-sm"
+                                >
+                                    {item.certificate_url && (
+                                        <div className="aspect-[16/10] w-full overflow-hidden bg-[#0A0A0A]">
+                                            <img
+                                                src={item.certificate_url}
+                                                alt={item.title}
+                                                className="h-full w-full object-cover"
+                                                loading="lazy"
+                                            />
+                                        </div>
+                                    )}
+                                    <div className="p-5">
+                                        <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+                                            <span>{item.issuer}</span>
+                                            <span>{item.year}</span>
+                                        </div>
+                                        <h3 className="mt-1.5 text-base font-medium text-[#F5F5F5]">
+                                            {item.title}
+                                        </h3>
+                                        {item.description && (
+                                            <p className="mt-1.5 text-sm text-[#A1A1AA]">
+                                                {item.description}
+                                            </p>
+                                        )}
+                                        {item.credential_url && (
+                                            <a
+                                                href={item.credential_url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="mt-3 inline-block text-xs text-[#F5F5F5] hover:underline"
+                                            >
+                                                View Credential
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="rounded-xl border border-[#262626] bg-[#141414] p-12 text-center text-sm text-[#A1A1AA]">
+                            No achievements published yet.
                         </div>
                     )}
                 </div>

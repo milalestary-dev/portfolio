@@ -10,38 +10,29 @@ export default function Navbar() {
     ];
 
     return (
-        <header className="sticky top-0 z-40 border-b border-[#262626] bg-[#0A0A0A]/80 backdrop-blur-md">
-            <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-                <Link
-                    href="/"
-                    className="text-sm font-semibold tracking-tight text-[#F5F5F5] transition-colors hover:text-white"
-                >
-                    mila.
-                </Link>
+        <header className="sticky top-4 z-50 mx-auto w-full max-w-fit px-4">
+            <nav className="flex h-12 items-center gap-1 rounded-full border border-[#262626] bg-[#141414]/80 px-2 shadow-lg shadow-black/40 backdrop-blur-xl">
+                {navItems.map((item) => {
+                    const isActive =
+                        item.href === '/'
+                            ? url === '/'
+                            : url.startsWith(item.href);
 
-                <nav className="flex items-center gap-6">
-                    {navItems.map((item) => {
-                        const isActive =
-                            item.href === '/'
-                                ? url === '/'
-                                : url.startsWith(item.href);
-
-                        return (
-                            <Link
-                                key={item.href}
-                                href={item.href}
-                                className={`text-sm transition-colors ${
-                                    isActive
-                                        ? 'text-[#F5F5F5] font-medium'
-                                        : 'text-[#A1A1AA] hover:text-[#F5F5F5]'
-                                }`}
-                            >
-                                {item.label}
-                            </Link>
-                        );
-                    })}
-                </nav>
-            </div>
+                    return (
+                        <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                                isActive
+                                    ? 'bg-[#FFFFFF] text-[#0A0A0A]'
+                                    : 'text-[#A1A1AA] hover:bg-[#262626]/60 hover:text-[#F5F5F5]'
+                            }`}
+                        >
+                            {item.label}
+                        </Link>
+                    );
+                })}
+            </nav>
         </header>
     );
 }

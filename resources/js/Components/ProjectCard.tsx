@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import type { MouseEvent } from 'react';
 import { Link } from '@inertiajs/react';
 import type { ProjectCard as ProjectCardType } from '@/types/portfolio';
 
@@ -6,16 +8,34 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
+    const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)');
+
+    const handleMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        setTransform(
+            `perspective(1000px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`
+        );
+    };
+
+    const handleMouseLeave = () => {
+        setTransform('perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
+    };
+
     return (
         <Link
             href={`/projects/${project.slug}`}
-            className="group block overflow-hidden rounded-xl border border-[#262626] bg-[#141414] transition-colors hover:border-[#404040]"
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            style={{ transform }}
+            className="group block overflow-hidden rounded-xl border border-[#262626] bg-[#141414]/90 backdrop-blur-sm transition-transform duration-200 ease-out hover:border-[#404040]"
         >
             <div className="aspect-[16/10] w-full overflow-hidden bg-[#0A0A0A]">
                 <img
                     src={project.thumbnail_url}
                     alt={project.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     loading="lazy"
                 />
             </div>

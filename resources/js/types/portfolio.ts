@@ -47,3 +47,13 @@ export interface SiteSettingsMap {
   linkedin_url: string;
   instagram_url: string;
 }
+
+export interface Achievement {
+  id: number;
+  title: string;
+  issuer: string;
+  year: string;
+  description: string | null;
+  certificate_url: string | null;
+  credential_url: string | null;
+}

@@ -11,6 +11,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     const navLinks = [
         { label: 'Dashboard', href: '/admin' },
         { label: 'Projects', href: '/admin/projects' },
+        { label: 'Achievements', href: '/admin/achievements' },
         { label: 'Settings', href: '/admin/settings' },
     ];
 
